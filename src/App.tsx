@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar/Navbar';
 import { HeroBio } from './components/Dashboard/HeroBio';
 import { ProjectsSection } from './components/Dashboard/ProjectsSection';
 import { CredentialsSection } from './components/Dashboard/CredentialsSection';
+import { LeadershipSection } from './components/Dashboard/LeadershipSection';
 import { CraftSection } from './components/Dashboard/CraftSection';
 import { ExperienceSection } from './components/Dashboard/ExperienceSection';
 import { IrisSection } from './components/Dashboard/IrisSection';
@@ -22,6 +23,8 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const [highlightTrigger, setHighlightTrigger] = useState(0);
 
   // Helper to change cursor state
   const handleCursorChange = (type: 'default' | 'interactive', text?: string) => {
@@ -44,7 +47,7 @@ export default function App() {
   useEffect(() => {
     if (showSplash) return;
 
-    const sections = ['home', 'projects', 'credentials', 'craft', 'experience', 'iris', 'stream'];
+    const sections = ['home', 'projects', 'credentials', 'leadership', 'craft', 'experience', 'iris', 'stream'];
     const handleScroll = () => {
       const scrollY = window.scrollY;
       for (const sectionId of sections) {
@@ -70,6 +73,12 @@ export default function App() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setActiveSection(sectionId);
     }
+  };
+
+  const handleExploreProject = (projectId: string) => {
+    setHighlightedProjectId(projectId);
+    setHighlightTrigger((prev) => prev + 1);
+    setActiveSection('projects');
   };
 
   return (
@@ -122,10 +131,20 @@ export default function App() {
           />
 
           {/* Featured Projects with Dark Glassmorphism Cards */}
-          <ProjectsSection onCursorChange={handleCursorChange} />
+          <ProjectsSection
+            onCursorChange={handleCursorChange}
+            highlightedProjectId={highlightedProjectId}
+            highlightTrigger={highlightTrigger}
+          />
 
           {/* Credentials, Education & Enterprise Job Simulations */}
           <CredentialsSection onCursorChange={handleCursorChange} />
+
+          {/* Leadership & Recognition (Millennium Fellowship — Class of 2026) */}
+          <LeadershipSection
+            onExploreProject={handleExploreProject}
+            onCursorChange={handleCursorChange}
+          />
 
           {/* Craft, 3D Tech Sphere, & Technical Domain Matrix */}
           <CraftSection onCursorChange={handleCursorChange} />

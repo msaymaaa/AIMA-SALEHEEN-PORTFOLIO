@@ -136,7 +136,7 @@ export function FooterSection({ onNavigateSection, onCursorChange }: FooterSecti
               NAVIGATION
             </span>
             <ul className="space-y-1.5 text-slate-400">
-              {['home', 'projects', 'credentials', 'craft', 'experience', 'iris', 'stream'].map((sec) => (
+              {['home', 'projects', 'credentials', 'leadership', 'craft', 'experience', 'iris', 'stream'].map((sec) => (
                 <li key={sec}>
                   <button
                     onClick={() => onNavigateSection(sec)}

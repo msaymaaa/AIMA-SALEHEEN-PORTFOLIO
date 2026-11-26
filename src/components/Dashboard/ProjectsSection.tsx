@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   FolderGit2, 
   ExternalLink, 
@@ -17,11 +17,45 @@ import type { Project } from '../../types';
 
 interface ProjectsSectionProps {
   onCursorChange: (type: 'default' | 'interactive') => void;
+  highlightedProjectId?: string | null;
+  highlightTrigger?: number;
 }
 
-export function ProjectsSection({ onCursorChange }: ProjectsSectionProps) {
+export function ProjectsSection({
+  onCursorChange,
+  highlightedProjectId = null,
+  highlightTrigger = 0,
+}: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
+  const [activeHighlightId, setActiveHighlightId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!highlightedProjectId || highlightTrigger === 0) return;
+
+    const targetProject = projects.find((p) => p.id === highlightedProjectId);
+    if (targetProject && selectedCategory !== 'All' && selectedCategory !== targetProject.category) {
+      setSelectedCategory('All');
+    }
+
+    setActiveHighlightId(highlightedProjectId);
+
+    const scrollTimer = window.setTimeout(() => {
+      const cardEl = document.getElementById(`project-${highlightedProjectId}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+
+    const clearTimer = window.setTimeout(() => {
+      setActiveHighlightId(null);
+    }, 2800);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [highlightedProjectId, highlightTrigger]);
 
   const categories = ['All', 'Systems & Games', 'Full-Stack', 'Application', 'Cybersecurity', 'Automation & AI'];
 
@@ -65,12 +99,19 @@ export function ProjectsSection({ onCursorChange }: ProjectsSectionProps) {
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project) => (
+        {filteredProjects.map((project) => {
+          const isHighlighted = activeHighlightId === project.id;
+          return (
           <div
             key={project.id}
+            id={`project-${project.id}`}
             onMouseEnter={() => onCursorChange('interactive')}
             onMouseLeave={() => onCursorChange('default')}
-            className="group relative p-6 sm:p-7 rounded-2xl glass-panel glass-panel-hover flex flex-col justify-between space-y-6 overflow-hidden border border-white/10"
+            className={`scroll-mt-28 group relative p-6 sm:p-7 rounded-2xl glass-panel glass-panel-hover flex flex-col justify-between space-y-6 overflow-hidden border transition-all duration-300 ${
+              isHighlighted
+                ? 'border-[#d4af37]/70 ring-2 ring-[#d4af37]/30 shadow-[0_0_35px_rgba(212,175,55,0.18)]'
+                : 'border-white/10'
+            }`}
           >
             {/* Ambient hover glow */}
             <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-sky-500/20 transition-all pointer-events-none" />
@@ -178,7 +219,8 @@ export function ProjectsSection({ onCursorChange }: ProjectsSectionProps) {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Full Architecture Case Study Modal */}

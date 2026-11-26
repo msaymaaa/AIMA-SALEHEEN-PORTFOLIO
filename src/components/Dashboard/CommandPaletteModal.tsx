@@ -18,7 +18,8 @@ import {
   Github, 
   Linkedin,
   Sparkles,
-  X
+  X,
+  Award
 } from 'lucide-react';
 import { projects } from '../../data/projects';
 
@@ -94,6 +95,17 @@ export function CommandPaletteModal({
       icon: GraduationCap,
       action: () => {
         onNavigateSection('credentials');
+        onClose();
+      },
+    },
+    {
+      id: 'nav-leadership',
+      title: 'Go to Leadership & Recognition',
+      subtitle: 'Millennium Fellowship — Class of 2026 (Millennium Campus Network)',
+      category: 'Navigation',
+      icon: Award,
+      action: () => {
+        onNavigateSection('leadership');
         onClose();
       },
     },

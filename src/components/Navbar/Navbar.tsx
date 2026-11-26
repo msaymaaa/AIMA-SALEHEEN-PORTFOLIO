@@ -11,7 +11,8 @@ import {
   Bot, 
   Radio, 
   Home,
-  RotateCcw
+  RotateCcw,
+  Award
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -44,6 +45,7 @@ export function Navbar({
     { id: 'home', label: 'Home', icon: Home },
     { id: 'projects', label: 'Projects', icon: Code2 },
     { id: 'credentials', label: 'Credentials', icon: GraduationCap },
+    { id: 'leadership', label: 'Leadership', icon: Award },
     { id: 'craft', label: 'Craft', icon: Layers },
     { id: 'experience', label: 'Experience', icon: Briefcase },
     { id: 'iris', label: 'Iris', icon: Bot },
@@ -90,7 +92,7 @@ export function Navbar({
                 onClick={() => onNavigateSection(item.id)}
                 onMouseEnter={() => onCursorChange('interactive')}
                 onMouseLeave={() => onCursorChange('default')}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 ${
+                className={`relative px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(56,189,248,0.25)] font-semibold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
